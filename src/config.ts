@@ -34,6 +34,8 @@ export const siteConfig = {
     website: 'https://gdm.tik-choco.com/',
     github: 'https://github.com/metaverse-gdm',
     worlds: 'https://gdm.tik-choco.com/worlds',
+    uyuSite: 'https://www.tik-choco.com/uyu/',
+    uyuTwitch: 'https://www.twitch.tv/uyu_linkai',
     gallery: '#gallery',
   },
   videos: [
@@ -84,6 +86,20 @@ export const communityLinks = [
     title: 'GDM World',
     description: 'みんなのゲームやツール、創作アイデアが集まる場所。',
     url: siteConfig.urls.worlds,
+  },
+  {
+    key: 'uyuSite',
+    icon: 'website',
+    title: 'うゆの公式サイト',
+    description: '案内役うゆのプロフィールや配信予定はこちら。',
+    url: siteConfig.urls.uyuSite,
+  },
+  {
+    key: 'uyuTwitch',
+    icon: 'twitch',
+    title: 'うゆのTwitch',
+    description: 'うゆの配信はこちら。',
+    url: siteConfig.urls.uyuTwitch,
   },
   {
     key: 'website',

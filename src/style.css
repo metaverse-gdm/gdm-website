@@ -636,6 +636,13 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+.host-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
 .host-note-row p {
   margin-bottom: 0;
   color: rgba(45, 31, 54, 0.72);
@@ -966,6 +973,16 @@ footer {
   color: rgba(80, 57, 76, 0.62);
   text-align: center;
   font-weight: 600;
+}
+
+footer p {
+  margin: 0 0 4px;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 1040px) {

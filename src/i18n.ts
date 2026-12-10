@@ -64,6 +64,8 @@ export const translations = {
       submit:
         'タイトル・発表者・日時・URLを書くだけ。うゆが内容を読み取り、お知らせします。',
       quote: 'さあ、行こう。まだ見ぬ世界へ！',
+      siteLink: 'うゆの公式サイト',
+      twitchLink: 'Twitchで配信を見る',
       steps: ['Discordに投稿', 'うゆが受け取る', '集会へ届く'],
     },
     videos: {
@@ -110,8 +112,17 @@ export const translations = {
         title: 'Web Site',
         description: '公式サイト・イベント情報はこちら！',
       },
+      uyuSite: {
+        title: 'うゆの公式サイト',
+        description: '案内役うゆのプロフィールや配信予定はこちら。',
+      },
+      uyuTwitch: {
+        title: 'うゆのTwitch',
+        description: 'うゆの配信はこちら。',
+      },
     },
     footerSuffix: 'In VRChat',
+    footerHost: '案内役：うゆ /',
   },
   en: {
     htmlLang: 'en',
@@ -174,6 +185,8 @@ export const translations = {
       submit:
         'Post the title, presenter, date, and URL. Uyu reads it and sends the notice.',
       quote: 'Let us go. Toward worlds we have yet to see.',
+      siteLink: "Uyu's official site",
+      twitchLink: 'Watch on Twitch',
       steps: ['Post in Discord', 'Uyu receives it', 'It reaches the meetup'],
     },
     videos: {
@@ -220,8 +233,17 @@ export const translations = {
         title: 'Web Site',
         description: 'Official website and event information.',
       },
+      uyuSite: {
+        title: "Uyu's official site",
+        description: 'Profile and stream schedule of Uyu, our guide.',
+      },
+      uyuTwitch: {
+        title: 'Uyu on Twitch',
+        description: "Watch Uyu's streams.",
+      },
     },
     footerSuffix: 'In VRChat',
+    footerHost: 'Guide: Uyu /',
   },
   zh: {
     htmlLang: 'zh-CN',
@@ -284,6 +306,8 @@ export const translations = {
       submit:
         '写下标题、发表者、日期和 URL 即可。Uyu 会读取内容并发送通知。',
       quote: '走吧。前往还未见过的世界。',
+      siteLink: 'Uyu 官方网站',
+      twitchLink: '在 Twitch 观看直播',
       steps: ['在 Discord 投稿', 'Uyu 接收', '送到集会'],
     },
     videos: {
@@ -330,8 +354,17 @@ export const translations = {
         title: 'Web Site',
         description: '官方网站和活动信息。',
       },
+      uyuSite: {
+        title: 'Uyu 官方网站',
+        description: '引导者 Uyu 的介绍和直播日程。',
+      },
+      uyuTwitch: {
+        title: 'Uyu 的 Twitch',
+        description: 'Uyu 的直播在这里。',
+      },
     },
     footerSuffix: 'In VRChat',
+    footerHost: '引导者：Uyu /',
   },
 } as const;
 

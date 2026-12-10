@@ -9,6 +9,7 @@ import {
   Globe,
   HeartHandshake,
   MessagesSquare,
+  Twitch,
   X,
 } from 'lucide-preact';
 import { communityLinks, siteConfig } from './config';
@@ -31,6 +32,7 @@ const communityIcons = {
   group: HeartHandshake,
   github: Github,
   website: Globe,
+  twitch: Twitch,
 };
 
 const dayInMs = 24 * 60 * 60 * 1000;
@@ -139,6 +141,8 @@ function mergeContentConfig(value: unknown): ContentConfig {
       website: typeof urls.website === 'string' ? urls.website : siteConfig.urls.website,
       github: typeof urls.github === 'string' ? urls.github : siteConfig.urls.github,
       worlds: typeof urls.worlds === 'string' ? urls.worlds : siteConfig.urls.worlds,
+      uyuSite: typeof urls.uyuSite === 'string' ? urls.uyuSite : siteConfig.urls.uyuSite,
+      uyuTwitch: typeof urls.uyuTwitch === 'string' ? urls.uyuTwitch : siteConfig.urls.uyuTwitch,
       gallery: typeof urls.gallery === 'string' ? urls.gallery : siteConfig.urls.gallery,
     },
     videos: normalizeVideos(value.videos)
@@ -377,7 +381,7 @@ function App() {
     links.find((link) => link.key === key),
   ).filter((link): link is (typeof links)[number] => Boolean(link));
   const secondaryLinks = links.filter(
-    (link) => link.key === 'github' || link.key === 'worlds',
+    (link) => link.key !== 'vrchat' && link.key !== 'discord' && link.key !== 'website',
   );
 
   return (
@@ -504,6 +508,16 @@ function App() {
               <p>{t.host.automation}</p>
               <p>{t.host.quote}</p>
             </div>
+            <div class="host-links">
+              <a class="primary-button" href={content.urls.uyuSite} target="_blank" rel="noreferrer">
+                {t.host.siteLink}
+                <ExternalLink size={18} />
+              </a>
+              <a class="secondary-button" href={content.urls.uyuTwitch} target="_blank" rel="noreferrer">
+                <Twitch size={18} />
+                {t.host.twitchLink}
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -617,7 +631,13 @@ function App() {
       </section>
 
       <footer>
-        © {t.siteName} 2023-{currentYear} / {t.footerSuffix}
+        <p>© {t.siteName} 2023-{currentYear} / {t.footerSuffix}</p>
+        <p>
+          {t.footerHost}{' '}
+          <a href={content.urls.uyuSite} target="_blank" rel="noreferrer">
+            {t.links.uyuSite.title}
+          </a>
+        </p>
       </footer>
 
       {selectedPhotoIndex !== null && (
