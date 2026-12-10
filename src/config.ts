@@ -42,18 +42,22 @@ export const siteConfig = {
     {
       id: '8S-E8wB3ozk',
       url: 'https://youtu.be/8S-E8wB3ozk',
+      date: '2024-05-12',
     },
     {
       id: 'MSp6O8eGbME',
       url: 'https://youtu.be/MSp6O8eGbME',
+      date: '2024-05-26',
     },
     {
       id: 'Dat6KH4RSUU',
       url: 'https://youtu.be/Dat6KH4RSUU',
+      date: '2024-08-04',
     },
     {
       id: 'uif7U46RV0M',
       url: 'https://youtu.be/uif7U46RV0M',
+      date: '2025-11-23',
     },
   ],
 };

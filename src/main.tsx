@@ -19,12 +19,13 @@ import './style.css';
 type ContentConfig = {
   assets: typeof siteConfig.assets;
   urls: typeof siteConfig.urls;
-  videos: typeof siteConfig.videos;
+  videos: ContentVideo[];
 };
 
 type ContentVideo = {
   id: string;
   url: string;
+  date?: string;
 };
 
 const communityIcons = {
@@ -92,7 +93,10 @@ function normalizeVideos(value: unknown): ContentVideo[] | undefined {
     }
 
     const id = typeof item.id === 'string' ? item.id : getYouTubeVideoId(item.url);
-    return id ? [{ id, url: item.url }] : [];
+    const date = typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date)
+      ? item.date
+      : undefined;
+    return id ? [{ id, url: item.url, date }] : [];
   });
 
   return videos.length > 0 ? videos : undefined;
@@ -240,6 +244,16 @@ function formatEventNumber(eventNumber: number, language: Language) {
   }
 
   return `第${eventNumber}回`;
+}
+
+function formatVideoDate(dateKey: string, locale: string) {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
 function getCommunityLinkUrl(key: (typeof communityLinks)[number]['key'], urls: ContentConfig['urls']) {
@@ -587,26 +601,39 @@ function App() {
           <p>{t.videos.description}</p>
         </div>
         <div class="video-grid">
-          {content.videos.map((video, index) => (
+          {content.videos.map((video, index) => {
+            const detail = t.videos.items[video.id];
+            const title = detail?.title ?? `${t.videos.fallbackTitle} #${index + 1}`;
+            return (
             <article class="video-card" key={video.id}>
               <div class="video-frame">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                  title={`${t.videos.iframeTitle} ${index + 1}`}
+                  title={`${t.videos.iframeTitle}: ${title}`}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />
               </div>
               <div class="video-meta">
-                <h3>{t.videos.items[index] ?? `${t.videos.title} #${index + 1}`}</h3>
+                <div class="video-text">
+                  {video.date && (
+                    <p class="video-date">
+                      <time dateTime={video.date}>{formatVideoDate(video.date, t.locale)}</time>
+                      {' '}{t.videos.heldOn}
+                    </p>
+                  )}
+                  <h3>{title}</h3>
+                  {detail?.summary && <p class="video-summary">{detail.summary}</p>}
+                </div>
                 <a href={video.url} target="_blank" rel="noreferrer">
                   {t.videos.open}
                   <ExternalLink size={16} />
                 </a>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 

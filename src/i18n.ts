@@ -74,7 +74,26 @@ export const translations = {
       description: 'これまでのライトニングトークや作品発表のアーカイブです。',
       open: 'YouTubeで見る',
       iframeTitle: 'ゲーム開発集会のLT・作品発表動画',
-      items: ['LT・作品発表 #1', 'LT・作品発表 #2', 'LT・作品発表 #3', 'LT・作品発表 #4'],
+      items: {
+        '8S-E8wB3ozk': {
+          title: 'どうしたら楽しいは作れるのか？',
+          summary: 'ゲームの「楽しい」はどこから生まれ、どう作れるのかを考えるLTです。',
+        },
+        MSp6O8eGbME: {
+          title: '世界観',
+          summary: 'ゲームの世界観をテーマにしたLTです。',
+        },
+        Dat6KH4RSUU: {
+          title: 'オンラインゲーム開発',
+          summary: 'オンラインゲームの開発をテーマにした発表です。',
+        },
+        uif7U46RV0M: {
+          title: '集会での発表アーカイブ',
+          summary: '2025年11月の集会で行われた発表の録画です。',
+        },
+      } as Record<string, { title: string; summary: string } | undefined>,
+      heldOn: '開催',
+      fallbackTitle: 'LT・作品発表',
     },
     eventPoints: {
       welcome: {
@@ -195,7 +214,26 @@ export const translations = {
       description: 'An archive of past lightning talks and project showcase sessions.',
       open: 'Watch on YouTube',
       iframeTitle: 'Game Development Meetup talk and showcase video',
-      items: ['Talk / Showcase #1', 'Talk / Showcase #2', 'Talk / Showcase #3', 'Talk / Showcase #4'],
+      items: {
+        '8S-E8wB3ozk': {
+          title: 'どうしたら楽しいは作れるのか？ (How do you create fun?)',
+          summary: 'A lightning talk on where fun in games comes from and how to design it. In Japanese.',
+        },
+        MSp6O8eGbME: {
+          title: '世界観 (Worldbuilding)',
+          summary: 'A lightning talk about building the world and setting of a game. In Japanese.',
+        },
+        Dat6KH4RSUU: {
+          title: 'オンラインゲーム開発 (Online game development)',
+          summary: 'A talk about developing online games. In Japanese.',
+        },
+        uif7U46RV0M: {
+          title: 'Meetup talk archive',
+          summary: 'A recording of a talk from the November 2025 meetup. In Japanese.',
+        },
+      } as Record<string, { title: string; summary: string } | undefined>,
+      heldOn: 'Meetup',
+      fallbackTitle: 'Talk / Showcase',
     },
     eventPoints: {
       welcome: {
@@ -316,7 +354,26 @@ export const translations = {
       description: '这里收录了过去的闪电演讲和作品发表视频。',
       open: '在 YouTube 观看',
       iframeTitle: '游戏开发集会的演讲和作品发表视频',
-      items: ['演讲 / 作品发表 #1', '演讲 / 作品发表 #2', '演讲 / 作品发表 #3', '演讲 / 作品发表 #4'],
+      items: {
+        '8S-E8wB3ozk': {
+          title: 'どうしたら楽しいは作れるのか？（如何创造“有趣”？）',
+          summary: '探讨游戏的“有趣”从何而来、如何设计的闪电演讲。日语。',
+        },
+        MSp6O8eGbME: {
+          title: '世界観（世界观）',
+          summary: '以游戏世界观为主题的闪电演讲。日语。',
+        },
+        Dat6KH4RSUU: {
+          title: 'オンラインゲーム開発（网络游戏开发）',
+          summary: '以网络游戏开发为主题的发表。日语。',
+        },
+        uif7U46RV0M: {
+          title: '集会发表存档',
+          summary: '2025 年 11 月集会中发表的录像。日语。',
+        },
+      } as Record<string, { title: string; summary: string } | undefined>,
+      heldOn: '集会',
+      fallbackTitle: '演讲 / 作品发表',
     },
     eventPoints: {
       welcome: {
