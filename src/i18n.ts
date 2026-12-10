@@ -15,6 +15,7 @@ export const translations = {
       about: 'イベントについて',
       host: 'うゆ',
       videos: '動画',
+      join: 'はじめての方へ',
       links: 'リンク',
     },
     heroTitle: 'ゲーム開発集会へようこそ',
@@ -28,8 +29,45 @@ export const translations = {
     },
     participation: {
       title: '参加方法',
-      vrchat: '参加はVRChat Groupから',
-      discord: '発表希望はDiscordに投稿',
+      vrchat: '参加・見学：VRChat Groupに入り、開催中のインスタンスへ',
+      discord: '発表希望：Discordに内容を投稿',
+      more: '初参加・見学・発表の手順を見る',
+    },
+    sameAsTokyo: '日本時間',
+    join: {
+      eyebrow: 'Getting Started',
+      title: 'はじめての方へ',
+      description: '目的に合わせて入口を選んでください。参加も見学も、事前の申し込みは要りません。',
+      timeLabel: '次回',
+      routes: {
+        firstTime: {
+          title: '初めて参加する',
+          steps: [
+            'VRChat Groupのページを開き、グループに参加（Join）する',
+            '開催時刻（{time}）になったら、VRChatでグループを開き、開催中のインスタンスに入る',
+            'インスタンスが見つからないときは、Discordで声をかける',
+          ],
+          action: 'VRChat Groupを開く',
+        },
+        watch: {
+          title: '見学だけしたい',
+          steps: [
+            '入り方は「初めて参加する」と同じ。発表の予定がなくても大丈夫です',
+            '聞いているだけでもOK。途中からの参加や途中退出も自由です',
+            '過去のLT・作品発表は、このページの動画アーカイブでも見られます',
+          ],
+          action: '動画アーカイブを見る',
+        },
+        present: {
+          title: '作品やLTを発表したい',
+          steps: [
+            'Discordに参加する',
+            'タイトル・発表者名・発表したい日・関連URL（あれば）を投稿する',
+            'うゆが投稿を読み取って告知します。当日はVRChatの集会に入って発表',
+          ],
+          action: 'Discordに参加',
+        },
+      },
     },
     about: {
       eyebrow: 'About',
@@ -155,6 +193,7 @@ export const translations = {
       about: 'About',
       host: 'Uyu',
       videos: 'Videos',
+      join: 'Getting started',
       links: 'Links',
     },
     heroTitle: 'Welcome to Game Development Meetup',
@@ -168,8 +207,45 @@ export const translations = {
     },
     participation: {
       title: 'How to join',
-      vrchat: 'Join from the VRChat Group.',
-      discord: 'Post showcase requests in Discord.',
+      vrchat: 'Attend or watch: join the VRChat Group, then enter the live instance.',
+      discord: 'Want to present? Post the details in Discord.',
+      more: 'See steps for first visit, watching, and presenting',
+    },
+    sameAsTokyo: 'Tokyo time (same as your local time)',
+    join: {
+      eyebrow: 'Getting Started',
+      title: 'First time here?',
+      description: 'Pick the path that fits you. No sign-up is needed to attend or just watch.',
+      timeLabel: 'Next',
+      routes: {
+        firstTime: {
+          title: 'Join for the first time',
+          steps: [
+            'Open the VRChat Group page and join the group.',
+            'At meetup time ({time}), open the group in VRChat and enter the live instance.',
+            'If you cannot find the instance, ask in Discord.',
+          ],
+          action: 'Open VRChat Group',
+        },
+        watch: {
+          title: 'Just watch',
+          steps: [
+            'Enter the same way as a first-time visitor. You do not need to present.',
+            'Listening only is fine. Feel free to arrive late or leave early.',
+            'Past talks and showcases are also in the video archive on this page.',
+          ],
+          action: 'View the video archive',
+        },
+        present: {
+          title: 'Present a project or talk',
+          steps: [
+            'Join the Discord server.',
+            'Post the title, presenter name, preferred date, and any related URL.',
+            'Uyu reads your post and announces it. On the day, join the meetup in VRChat and present.',
+          ],
+          action: 'Join Discord',
+        },
+      },
     },
     about: {
       eyebrow: 'About',
@@ -295,6 +371,7 @@ export const translations = {
       about: '活动介绍',
       host: 'Uyu',
       videos: '视频',
+      join: '新手指南',
       links: '链接',
     },
     heroTitle: '欢迎来到游戏开发集会',
@@ -308,8 +385,45 @@ export const translations = {
     },
     participation: {
       title: '参加方式',
-      vrchat: '从 VRChat Group 参加。',
-      discord: '想发表时在 Discord 投稿。',
+      vrchat: '参加或旁听：加入 VRChat Group，进入正在举办的实例。',
+      discord: '想发表：在 Discord 投稿内容。',
+      more: '查看初次参加、旁听、发表的步骤',
+    },
+    sameAsTokyo: '日本时间（与你的当地时间相同）',
+    join: {
+      eyebrow: 'Getting Started',
+      title: '初次参加的朋友',
+      description: '请按目的选择入口。参加或旁听都不需要事先报名。',
+      timeLabel: '下次',
+      routes: {
+        firstTime: {
+          title: '初次参加',
+          steps: [
+            '打开 VRChat Group 页面并加入（Join）群组',
+            '到了举办时间（{time}），在 VRChat 中打开群组，进入正在举办的实例',
+            '找不到实例时，请在 Discord 中询问',
+          ],
+          action: '打开 VRChat Group',
+        },
+        watch: {
+          title: '只想旁听',
+          steps: [
+            '进入方式与“初次参加”相同。不发表也没关系',
+            '只听也可以。可以中途加入，也可以中途离开',
+            '过去的闪电演讲和作品发表也可以在本页的视频存档中观看',
+          ],
+          action: '查看视频存档',
+        },
+        present: {
+          title: '想发表作品或闪电演讲',
+          steps: [
+            '加入 Discord',
+            '投稿标题、发表者名称、希望发表的日期和相关 URL（如有）',
+            'Uyu 会读取投稿并发布通知。当天在 VRChat 进入集会进行发表',
+          ],
+          action: '加入 Discord',
+        },
+      },
     },
     about: {
       eyebrow: 'About',

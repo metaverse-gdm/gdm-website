@@ -238,6 +238,24 @@ function formatEventTimeRange(start: Date, locale: string, timeZone?: string, sh
   return `${timeFormatter.format(start)}-${timeFormatter.format(end)}${suffix}`;
 }
 
+function isSameAsTokyoTime(start: Date) {
+  const options: Intl.DateTimeFormatOptions = {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  };
+  const local = new Intl.DateTimeFormat('en-US', options).format(start);
+  const tokyo = new Intl.DateTimeFormat('en-US', {
+    ...options,
+    timeZone: siteConfig.event.timeZoneId,
+  }).format(start);
+
+  return local === tokyo;
+}
+
 function formatEventNumber(eventNumber: number, language: Language) {
   if (language === 'en') {
     return `Meetup #${eventNumber}`;
@@ -289,6 +307,11 @@ function App() {
   const nextEventTokyoTime = useMemo(
     () => formatEventTimeRange(nextEventStart, t.locale, siteConfig.event.timeZoneId, language !== 'ja'),
     [nextEventStart, t.locale, language],
+  );
+
+  const nextEventSameAsTokyo = useMemo(
+    () => isSameAsTokyoTime(nextEventStart),
+    [nextEventStart],
   );
 
   useEffect(() => {
@@ -398,6 +421,13 @@ function App() {
     (link) => link.key !== 'vrchat' && link.key !== 'discord' && link.key !== 'website',
   );
 
+  const joinRoutes = [
+    { key: 'firstTime', href: content.urls.vrchatGroup },
+    { key: 'watch', href: '#videos' },
+    { key: 'present', href: content.urls.discord },
+  ] as const;
+  const nextEventLocalSummary = `${nextEventLocalDate} ${nextEventLocalTime}`;
+
   return (
     <main class="site-shell">
       <header class="nav">
@@ -406,6 +436,7 @@ function App() {
           <span>{t.siteName}</span>
         </a>
         <nav class="nav-links" aria-label={t.nav.links}>
+          <a href="#join">{t.nav.join}</a>
           <a href="#host">{t.nav.host}</a>
           <a href="#links">{t.nav.links}</a>
           <a href="#videos">{t.nav.videos}</a>
@@ -474,7 +505,11 @@ function App() {
                 <strong>{nextEventLocalDate}</strong>
                 <em>{nextEventLocalTime}</em>
               </span>
-              <small>{t.tokyoTime}: {nextEventTokyoTime}</small>
+              <small>
+                {nextEventSameAsTokyo
+                  ? t.sameAsTokyo
+                  : `${t.tokyoTime}: ${nextEventTokyoTime}`}
+              </small>
             </div>
             <div class="hero-actions">
               <a
@@ -499,8 +534,46 @@ function App() {
               <b>{t.participation.title}</b>
               <span>{t.participation.vrchat}</span>
               <span>{t.participation.discord}</span>
+              <a href="#join">
+                {t.participation.more}
+                <ChevronRight size={16} />
+              </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section join-section" id="join">
+        <div class="section-heading section-heading-with-copy">
+          <div>
+            <p class="eyebrow">{t.join.eyebrow}</p>
+            <h2>{t.join.title}</h2>
+          </div>
+          <p>{t.join.description}</p>
+        </div>
+        <div class="join-routes">
+          {joinRoutes.map((route) => {
+            const text = t.join.routes[route.key];
+            const external = route.href.startsWith('http');
+            return (
+              <article class={`join-route ${route.key}`} key={route.key}>
+                <h3>{text.title}</h3>
+                <ol class="join-steps">
+                  {text.steps.map((step) => (
+                    <li key={step}>{step.replace('{time}', nextEventLocalSummary)}</li>
+                  ))}
+                </ol>
+                <a
+                  class="join-action"
+                  href={route.href}
+                  {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                >
+                  {text.action}
+                  {external ? <ExternalLink size={16} /> : <ChevronRight size={16} />}
+                </a>
+              </article>
+            );
+          })}
         </div>
       </section>
 
