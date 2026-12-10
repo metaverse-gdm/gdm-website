@@ -114,7 +114,7 @@ export const translations = {
       },
       uyuSite: {
         title: 'うゆの公式サイト',
-        description: '案内役うゆのプロフィールや配信予定はこちら。',
+        description: '案内役うゆのプロフィールや活動はこちら。',
       },
       uyuTwitch: {
         title: 'うゆのTwitch',
@@ -235,7 +235,7 @@ export const translations = {
       },
       uyuSite: {
         title: "Uyu's official site",
-        description: 'Profile and stream schedule of Uyu, our guide.',
+        description: 'Profile and activities of Uyu, our guide.',
       },
       uyuTwitch: {
         title: 'Uyu on Twitch',
@@ -356,7 +356,7 @@ export const translations = {
       },
       uyuSite: {
         title: 'Uyu 官方网站',
-        description: '引导者 Uyu 的介绍和直播日程。',
+        description: '引导者 Uyu 的介绍和活动。',
       },
       uyuTwitch: {
         title: 'Uyu 的 Twitch',

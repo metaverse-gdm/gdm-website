@@ -33,7 +33,7 @@ export const siteConfig = {
     vrchatGroup: 'https://vrc.group/GAME.2515',
     website: 'https://gdm.tik-choco.com/',
     github: 'https://github.com/metaverse-gdm',
-    worlds: 'https://gdm.tik-choco.com/worlds',
+    worlds: 'https://gdm.tik-choco.com/worlds/',
     uyuSite: 'https://www.tik-choco.com/uyu/',
     uyuTwitch: 'https://www.twitch.tv/uyu_linkai',
     gallery: '#gallery',
@@ -91,7 +91,7 @@ export const communityLinks = [
     key: 'uyuSite',
     icon: 'website',
     title: 'うゆの公式サイト',
-    description: '案内役うゆのプロフィールや配信予定はこちら。',
+    description: '案内役うゆのプロフィールや活動はこちら。',
     url: siteConfig.urls.uyuSite,
   },
   {
