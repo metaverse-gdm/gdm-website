@@ -30,7 +30,7 @@ export const translations = {
     participation: {
       title: '参加方法',
       vrchat: '参加・見学：VRChat Groupに入り、開催中のインスタンスへ',
-      discord: '発表希望：Discordに内容を投稿',
+      discord: '発表希望：Discordの掲示板「lt資料庫」に投稿',
       more: '初参加・見学・発表の手順を見る',
     },
     sameAsTokyo: '日本時間',
@@ -61,11 +61,21 @@ export const translations = {
         present: {
           title: '作品やLTを発表したい',
           steps: [
-            'Discordに参加する',
-            'タイトル・発表者名・発表したい日・関連URL（あれば）を投稿する',
-            'うゆが投稿を読み取って告知します。当日はVRChatの集会に入って発表',
+            'Discordに参加し、掲示板「lt資料庫」を開く。見えないときは、先に自己紹介を投稿する',
+            '開催前日の夕方までに、タイトル・発表者名・日時タグ・関連URL（あれば）を1件にまとめて投稿する',
+            '日時タグは、次回の発表なら {tag} をそのまま貼る。タグがないと自動告知に載りません',
           ],
           action: 'Discordに参加',
+          guideAction: '投稿方法を詳しく見る',
+          after: {
+            title: '投稿したあと',
+            stages: [
+              { label: '投稿', text: '掲示板に表示されたら完了です。自動の返信はありません。' },
+              { label: '受け取り', text: '開催前日の夜、Discordの告知にタイトルが載ったら受け取り済みです。載らないときはDiscordで声をかけてください。' },
+              { label: '発表順', text: '告知に載った時点では未定です。発表は日本時間21:10から。複数人のときは発表者どうしで相談して決めます。' },
+            ],
+            note: '発表の受付はDiscordです。イベントHub（vrc-ta-hub.com）の申請は別の仕組みで、Hubだけに申請してもこの告知には自動で載りません。同じ発表の投稿は1回だけにしてください。',
+          },
         },
       },
     },
@@ -100,7 +110,7 @@ export const translations = {
         'Discordに届いた投稿をうゆが受け取り、告知や発表情報として集会へ届けます。',
       submitTitle: '発表したいとき',
       submit:
-        'タイトル・発表者・日時・URLを書くだけ。うゆが内容を読み取り、お知らせします。',
+        '掲示板「lt資料庫」に、タイトル・発表者・日時タグ・URLを投稿。うゆが内容を読み取り、お知らせします。',
       quote: 'さあ、行こう。まだ見ぬ世界へ！',
       siteLink: 'うゆの公式サイト',
       twitchLink: 'Twitchで配信を見る',
@@ -208,7 +218,7 @@ export const translations = {
     participation: {
       title: 'How to join',
       vrchat: 'Attend or watch: join the VRChat Group, then enter the live instance.',
-      discord: 'Want to present? Post the details in Discord.',
+      discord: 'Want to present? Post in the “lt資料庫” forum on Discord.',
       more: 'See steps for first visit, watching, and presenting',
     },
     sameAsTokyo: 'Tokyo time (same as your local time)',
@@ -239,11 +249,21 @@ export const translations = {
         present: {
           title: 'Present a project or talk',
           steps: [
-            'Join the Discord server.',
-            'Post the title, presenter name, preferred date, and any related URL.',
-            'Uyu reads your post and announces it. On the day, join the meetup in VRChat and present.',
+            'Join the Discord server and open the “lt資料庫” (LT library) forum. If you cannot see it, post a self-introduction first.',
+            'By the evening before the meetup (Japan time), make one post with the title, presenter name, time tag, and any related URL.',
+            'For the next meetup, paste this time tag as is: {tag} Without a tag, your talk is not announced automatically.',
           ],
           action: 'Join Discord',
+          guideAction: 'See the posting guide (Japanese)',
+          after: {
+            title: 'After you post',
+            stages: [
+              { label: 'Posted', text: 'You are done once the post appears in the forum. There is no automatic reply.' },
+              { label: 'Received', text: 'Your talk has been picked up when its title appears in the Discord announcement the night before the meetup. If it is missing, ask in Discord.' },
+              { label: 'Speaking order', text: 'Being announced does not set your turn. Talks start at 21:10 Japan time, and presenters agree on the order among themselves.' },
+            ],
+            note: 'Discord is where talks are accepted. The Event Hub (vrc-ta-hub.com) application form is a separate system, and applying only there does not add your talk to this announcement. Please post each talk only once.',
+          },
         },
       },
     },
@@ -278,7 +298,7 @@ export const translations = {
         'Uyu receives posts sent to Discord and carries them to the meetup as announcements and showcase notes.',
       submitTitle: 'When you want to present',
       submit:
-        'Post the title, presenter, date, and URL. Uyu reads it and sends the notice.',
+        'Post the title, presenter, time tag, and URL in the “lt資料庫” forum. Uyu reads it and sends the notice.',
       quote: 'Let us go. Toward worlds we have yet to see.',
       siteLink: "Uyu's official site",
       twitchLink: 'Watch on Twitch',
@@ -386,7 +406,7 @@ export const translations = {
     participation: {
       title: '参加方式',
       vrchat: '参加或旁听：加入 VRChat Group，进入正在举办的实例。',
-      discord: '想发表：在 Discord 投稿内容。',
+      discord: '想发表：在 Discord 的“lt資料庫”论坛频道投稿。',
       more: '查看初次参加、旁听、发表的步骤',
     },
     sameAsTokyo: '日本时间（与你的当地时间相同）',
@@ -417,11 +437,21 @@ export const translations = {
         present: {
           title: '想发表作品或闪电演讲',
           steps: [
-            '加入 Discord',
-            '投稿标题、发表者名称、希望发表的日期和相关 URL（如有）',
-            'Uyu 会读取投稿并发布通知。当天在 VRChat 进入集会进行发表',
+            '加入 Discord，打开论坛频道“lt資料庫”。如果看不到，请先发一条自我介绍',
+            '在举办前一天傍晚（日本时间）之前，把标题、发表者名称、时间标签和相关 URL（如有）写在同一条投稿里',
+            '如果在下次集会发表，请原样粘贴时间标签 {tag}。没有标签就不会自动发布通知',
           ],
           action: '加入 Discord',
+          guideAction: '查看详细投稿方法（日语）',
+          after: {
+            title: '投稿之后',
+            stages: [
+              { label: '投稿', text: '在论坛频道中显示出来就完成了。不会有自动回复。' },
+              { label: '已收到', text: '举办前一天晚上，Discord 的公告里出现你的标题，就表示已收到。如果没有出现，请在 Discord 中询问。' },
+              { label: '发表顺序', text: '出现在公告里时顺序还没有定。发表从日本时间 21:10 开始，有多人时由发表者互相商量决定。' },
+            ],
+            note: '发表在 Discord 受理。活动 Hub（vrc-ta-hub.com）的申请是另一套系统，只在 Hub 申请不会自动出现在这份公告里。同一个发表请只投稿一次。',
+          },
         },
       },
     },
@@ -456,7 +486,7 @@ export const translations = {
         'Uyu 会接收 Discord 中的投稿，并作为公告或作品发表信息送到集会中。',
       submitTitle: '想要发表时',
       submit:
-        '写下标题、发表者、日期和 URL 即可。Uyu 会读取内容并发送通知。',
+        '在“lt資料庫”论坛频道投稿标题、发表者、时间标签和 URL。Uyu 会读取内容并发送通知。',
       quote: '走吧。前往还未见过的世界。',
       siteLink: 'Uyu 官方网站',
       twitchLink: '在 Twitch 观看直播',

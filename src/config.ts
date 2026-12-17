@@ -31,6 +31,7 @@ export const siteConfig = {
     contentJson: '/content.json',
     discord: 'https://discord.gg/Mes3nP3mZt',
     vrchatGroup: 'https://vrc.group/GAME.2515',
+    presentGuide: 'https://equable-recorder-2e4.notion.site/LT-Poster-2e9306ea81a78004984cc285bc5ec730',
     website: 'https://gdm.tik-choco.com/',
     github: 'https://github.com/metaverse-gdm',
     worlds: 'https://gdm.tik-choco.com/worlds/',

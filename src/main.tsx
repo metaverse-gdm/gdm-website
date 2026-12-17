@@ -142,6 +142,7 @@ function mergeContentConfig(value: unknown): ContentConfig {
       contentJson: siteConfig.urls.contentJson,
       discord: typeof urls.discord === 'string' ? urls.discord : siteConfig.urls.discord,
       vrchatGroup: typeof urls.vrchatGroup === 'string' ? urls.vrchatGroup : siteConfig.urls.vrchatGroup,
+      presentGuide: typeof urls.presentGuide === 'string' ? urls.presentGuide : siteConfig.urls.presentGuide,
       website: typeof urls.website === 'string' ? urls.website : siteConfig.urls.website,
       github: typeof urls.github === 'string' ? urls.github : siteConfig.urls.github,
       worlds: typeof urls.worlds === 'string' ? urls.worlds : siteConfig.urls.worlds,
@@ -280,6 +281,12 @@ function getCommunityLinkUrl(key: (typeof communityLinks)[number]['key'], urls: 
   }
 
   return urls[key];
+}
+
+function renderJoinStep(step: string, time: string, tag: string) {
+  const [before, after] = step.replace('{time}', time).split('{tag}');
+
+  return after === undefined ? before : <>{before}<code>{tag}</code>{after}</>;
 }
 
 function App() {
@@ -426,6 +433,7 @@ function App() {
     { key: 'watch', href: '#videos' },
     { key: 'present', href: content.urls.discord },
   ] as const;
+  const nextEventTag = `<t:${nextEventStart.getTime() / 1000}:F>`;
   const nextEventLocalSummary = `${nextEventLocalDate} ${nextEventLocalTime}`;
 
   return (
@@ -560,9 +568,32 @@ function App() {
                 <h3>{text.title}</h3>
                 <ol class="join-steps">
                   {text.steps.map((step) => (
-                    <li key={step}>{step.replace('{time}', nextEventLocalSummary)}</li>
+                    <li key={step}>{renderJoinStep(step, nextEventLocalSummary, nextEventTag)}</li>
                   ))}
                 </ol>
+                {'after' in text && (
+                  <div class="join-after">
+                    <h4>{text.after.title}</h4>
+                    <dl>
+                      {text.after.stages.map((stage) => (
+                        <div key={stage.label}>
+                          <dt>{stage.label}</dt>
+                          <dd>{stage.text}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p>{text.after.note}</p>
+                    <a
+                      class="join-action"
+                      href={content.urls.presentGuide}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {text.guideAction}
+                      <ExternalLink size={16} />
+                    </a>
+                  </div>
+                )}
                 <a
                   class="join-action"
                   href={route.href}
